@@ -47,3 +47,15 @@ Multi-class classification to identify which of 18 frontier LLMs generated a giv
 - Must use `GroupKFold` by `prompt_id` (test prompts differ from train)
 - Semicolon usage is a strong feature: Moonshot >> OpenAI >> others
 - Same-vendor models are hard to distinguish (e.g., gpt-5.6-luna/sol/terra)
+
+## Public-solution reproduction study (December 2026)
+
+Separate from the original baselines above, I reran three independently authored public inference solutions with their exact versions and released artifacts.
+
+| Public solution | Author BA | My rerun BA |
+|---|---:|---:|
+| Two-stage LoRA + SVM | 0.592 | 0.592 |
+| Qwen LoRA + spectral ensemble | 0.661 | 0.661 |
+| GLM likelihood + GPT variant scoring | 0.734 | 0.733 |
+
+[Read the technical reproduction report](./reproduction/) for original authors, pinned versions, official submission IDs, methodology and limitations. [Read the companion AI workflow case study](https://github.com/HaileyLiData/learning-ai-in-public/tree/main/lauren-tan/case-study-name-that-llm) for the pstack-inspired agent workflow and reflection.
